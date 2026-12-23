@@ -1,6 +1,12 @@
 # Pencarian Foto Acara di Google Colab — Rencana Proyek
 
-Versi 1.1 · 23 Desember 2026
+Versi 1.4 · 23 Desember 2026
+
+## Pembaruan notebook utama
+
+Notebook utama mendukung beberapa identitas sekaligus. Grid referensi menampilkan nomor setiap wajah, pilihan penggunaan, dan label identitas. Kemiripan menghasilkan usulan kelompok yang perlu dikonfirmasi pengguna. Identitas yang sama dihitung sekali per foto.
+
+Hasil disalin ke folder kombinasi seperti `Wajah A`, `Wajah B`, dan `Wajah A + B`. Nama dan isi foto dipertahankan. Salinan dengan nama sama diperbolehkan oleh Drive. Notebook menunggu input dan konfirmasi grid dalam satu alur **Run all**. Notebook lanjutan tetap menyediakan alur lama satu identitas dan evaluasi.
 
 ## 1. Tujuan dan batasan
 
@@ -40,11 +46,13 @@ Tidak ada janji kecepatan tetap dari Drive ke Colab. Baca bertahap, batasi unduh
 | Tahap | Pilihan awal | Cara memastikan |
 | --- | --- | --- |
 | Deteksi | SCRFD-10G, resolusi tinggi | Uji wajah kecil dan foto kelompok pada beberapa ukuran |
-| Pengenalan utama | CVLFace ViT-KP-RPE AdaFace WebFace12M | Ikuti masukan dan landmark resmi model; verifikasi kecocokan landmark detektor |
-| Pembanding | AdaFace IR101 WebFace12M | Uji dengan praproses resmi dan data validasi yang sama |
+| Pengenalan utama | AdaFace IR101 WebFace12M | Uji dengan praproses resmi dan data validasi yang sama |
+| Pilihan lanjutan | CVLFace ViT-KP-RPE AdaFace WebFace4M | Verifikasi landmark dan kompatibilitas ekstensi sebelum dipakai |
 | Cadangan | ArcFace IR101 WebFace4M | Dipakai sebagai pembanding tambahan bila bobot dan izin sesuai |
 
-KP-RPE merupakan kandidat utama berdasarkan tabel CVLFace, dengan hasil IJB-C 97,82 dan TinyFace Rank-1 76,10 yang dilaporkan pengembang. Angka benchmark tidak menjamin hasil foto acara. Periksa format landmark, ukuran masukan, normalisasi warna, dan prosedur penyelarasan pada implementasi resmi sebelum menggabungkan SCRFD dengan KP-RPE. Jika integrasi tidak cocok atau hasil validasi kalah, gunakan IR101 yang tervalidasi.
+KP-RPE WebFace4M memerlukan ekstensi native pada jalur pemuatan yang diuji di Colab. Karena ekstensi tersebut memicu penghentian runtime, notebook utama menggunakan IR101. KP-RPE tetap tersedia sebagai pilihan lanjutan setelah kompatibilitasnya diuji.
+
+Mode otomatis menggunakan IR101. Pemilihan berdasarkan akurasi memerlukan evaluasi berlabel. Catat revisi model dan hash detektor pada sesi.
 
 Jalankan model dalam mode evaluasi tanpa pelatihan. Simpan identitas model, versi bobot dan praproses dalam setiap sesi. Uji pembalikan horizontal atau model kedua hanya bila meningkatkan hasil validasi dan biaya waktu dapat diterima.
 

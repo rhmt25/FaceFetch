@@ -1,6 +1,6 @@
 # Pencarian Foto Acara di Google Colab — Rencana Proyek
 
-Versi 1.0 · 23 Desember 2026
+Versi 1.1 · 23 Desember 2026
 
 ## 1. Tujuan dan batasan
 
@@ -51,12 +51,16 @@ Jalankan model dalam mode evaluasi tanpa pelatihan. Simpan identitas model, vers
 ## 4. Alur pengguna
 
 1. Buka notebook di Colab, pilih runtime, lalu autentikasi akun Google yang memiliki akses ke folder.
-2. Masukkan tautan atau ID folder acara dan folder referensi. Pilih apakah subfolder disertakan. Gunakan 3–5 foto referensi yang jelas dan bervariasi, dengan satu wajah target per foto.
+2. Tempel tautan folder acara dan referensi pada form Colab. ID folder langsung juga diterima. Pilih apakah subfolder disertakan serta lokasi folder hasil dan sesi. Gunakan 3–5 foto referensi yang jelas dan bervariasi, dengan satu wajah target per foto.
 3. Notebook menampilkan jumlah berkas dan estimasi berdasarkan sampel kecil. Pengguna memeriksa referensi yang terdeteksi sebelum pemindaian.
 4. Jalankan pemindaian. Tampilkan jumlah selesai, gagal, tersisa, waktu berjalan, dan perkiraan waktu selesai.
 5. Tinjau hasil yakin dan meragukan. Pengguna dapat menambah atau mengeluarkan foto dari pilihan tanpa mengubah sumber.
 6. Salin foto asli yang dipilih ke folder output baru di Drive. Tampilkan tautan folder dan daftar berkas. Pengguna dapat mengunduh folder lewat Drive.
 7. Jika sesi putus, buka notebook lagi dan lanjutkan sesi yang tersimpan.
+
+Form menerima tautan folder Google Drive, termasuk tautan dengan parameter tambahan. Notebook mengambil ID, memeriksa jenis dan akses folder, lalu menampilkan nama folder untuk dikonfirmasi. Folder pribadi tidak ditulis permanen dalam kode. Lokasi hasil dan sesi dapat dipilih pengguna atau dibuat otomatis di lokasi yang ditentukan pengguna, di luar folder sumber. Saat melanjutkan sesi, pengguna memasukkan tautan folder sesi yang sudah ada.
+
+Konfigurasi notebook memuat tautan acara, referensi, lokasi hasil dan sesi, pilihan subfolder, model, serta mode lanjut sesi. Modul menerima nilai tersebut sebagai parameter. Pilihan model otomatis menggunakan model yang telah lolos uji kompatibilitas dan evaluasi proyek.
 
 ## 5. Pemrosesan gambar
 
@@ -67,6 +71,7 @@ Jalankan model dalam mode evaluasi tanpa pelatihan. Simpan identitas model, vers
 - Tolak referensi tanpa wajah atau dengan beberapa wajah sampai pengguna memilih target. Gabungkan beberapa referensi melalui perbandingan skor per referensi dan uji opsi rata-rata vektor ternormalisasi.
 - Skor foto berasal dari kecocokan wajah terbaik terhadap referensi. Tetapkan ambang yakin dan ambang review dari validasi. Skor kemiripan bukan persentase probabilitas.
 - Kegagalan deteksi atau kualitas buruk dicatat terpisah. Sediakan pemindaian ulang beresolusi lebih tinggi untuk kasus sulit. Foto tanpa deteksi tetap dapat terlewat.
+- Kelompokkan hasil menjadi yakin, perlu review, dan tidak cocok. Sediakan daftar terpisah untuk foto tanpa wajah terdeteksi dan gagal diproses agar pengguna dapat memeriksa atau mengulangnya.
 
 ## 6. Progres dan pemulihan
 
@@ -91,6 +96,8 @@ Siapkan 200–500 foto yang mewakili acara, mencakup target, bukan target, foto 
 Ukur presisi, recall, jumlah salah cocok, jumlah target terlewat, tingkat kegagalan deteksi, waktu, dan data yang ditransfer. Bandingkan model pada daftar foto dan pembagian data yang sama. Laporkan jumlah sampel dan keterbatasan hasil. Gunakan ambang berdasarkan data kalibrasi, lalu ukur sekali pada evaluasi terpisah.
 
 Target awal presisi minimal 99% untuk kategori yakin, dengan recall setinggi mungkin. Ini sasaran pengujian, bukan jaminan. Bila sampel tidak cukup atau target gagal, pindahkan hasil yang belum memenuhi kriteria ke review dan laporkan hasil sebenarnya.
+
+Lakukan evaluasi awal pada sampel kecil segera setelah pencocokan satu foto berjalan. Gunakan hasilnya untuk memilih model dan resolusi sebelum membangun pemindaian penuh. Pada evaluasi akhir, laporkan jumlah positif dan negatif, jumlah hasil tiap kategori, interval kepercayaan presisi, recall sebelum dan sesudah review, serta kesalahan deteksi. Sampel kecil dapat menghasilkan interval yang lebar meski tidak ditemukan kesalahan.
 
 Uji juga folder kosong, nama ganda, foto rusak, akses ditolak, kuota, runtime putus, berkas berubah, penyalinan terputus, dan GPU tidak tersedia. Pastikan sumber tidak berubah dan hasil tidak terduplikasi. Ukur pemindaian sampel sebelum memperkirakan waktu koleksi besar.
 
@@ -126,4 +133,4 @@ Notebook mengatur langkah dan menampilkan hasil. Modul memuat logika agar penguj
 
 ## 11. Urutan pelaksanaan
 
-Mulai dari uji kompatibilitas model dan izin penggunaan. Lanjutkan akses Drive dan pemrosesan satu foto, lalu pemrosesan bertahap dan pemulihan. Setelah review dan penyalinan berjalan, lakukan kalibrasi serta evaluasi pada foto acara. Versi pertama selesai ketika alur dapat dijalankan dari notebook baru, sumber tetap utuh, hasil dapat ditinjau, dan laporan akurasi tersedia.
+Mulai dari uji kompatibilitas model dan izin penggunaan. Lanjutkan akses Drive dan pemrosesan satu foto, lalu evaluasi awal pada sampel kecil. Bangun pemrosesan bertahap dan pemulihan setelah model layak digunakan. Setelah review dan penyalinan berjalan, lakukan kalibrasi serta evaluasi akhir pada foto acara. Versi pertama selesai ketika alur dapat dijalankan dari notebook baru, sumber tetap utuh, hasil dapat ditinjau, dan laporan akurasi tersedia.

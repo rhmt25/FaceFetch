@@ -1,6 +1,6 @@
 # Pencarian Foto Acara di Google Colab — Daftar Pekerjaan
 
-Mengacu pada `plan.md` versi 1.0. Status awal 23 Desember 2026.
+Mengacu pada `plan.md` versi 1.1. Status awal 23 Desember 2026.
 
 Legenda `[ ]` belum, `[~]` sedang, `[x]` selesai, `[!]` membutuhkan pemilik. Tandai tugas saat mulai dan selesai. Tugas pemilik tetap terbuka sampai hasilnya diberikan.
 
@@ -16,11 +16,12 @@ Legenda `[ ]` belum, `[~]` sedang, `[x]` selesai, `[!]` membutuhkan pemilik. Tan
 
 ## M1 · Akses Google Drive
 
-- [ ] M1.1 Buat masukan ID atau tautan folder serta pilihan subfolder dan folder referensi.
+- [ ] M1.1 Buat form Colab untuk tautan folder acara dan referensi, lokasi hasil dan sesi, pilihan subfolder, serta mode lanjut sesi. Terima ID langsung dan tautan dengan parameter tambahan. Jangan tanam ID pribadi dalam kode.
 - [ ] M1.2 Hubungkan autentikasi Colab dengan akun pengguna dan tampilkan hasil pemeriksaan akses folder.
 - [ ] M1.3 Daftarkan seluruh halaman hasil API, termasuk folder bersama dan penanganan pintasan yang didukung. Hindari pengulangan ID.
 - [ ] M1.4 Baca isi foto bertahap ke memori atau ruang sementara. Batasi jumlah pembacaan serentak dan ulangi kegagalan sementara dengan jeda.
 - [ ] M1.5 Uji folder kosong, nama sama, akses ditolak, kuota, dan foto yang berubah. Catat berkas yang tidak dapat dibaca.
+- [ ] M1.6 Tampilkan nama dan jenis folder setelah pemeriksaan akses. Sediakan pembuatan folder hasil dan sesi di lokasi pilihan pengguna di luar sumber, serta input tautan sesi lama untuk pemulihan.
 
 **Kriteria selesai** Daftar berkas lengkap pada folder uji dan satu foto dapat dibaca tanpa mengubah sumber.
 
@@ -33,6 +34,7 @@ Legenda `[ ]` belum, `[~]` sedang, `[x]` selesai, `[!]` membutuhkan pemilik. Tan
 - [ ] M2.5 Integrasikan IR101 sebagai pembanding dan pastikan hasil deterministik dalam mode evaluasi.
 - [ ] M2.6 Validasi 3–5 referensi, tampilkan wajah untuk dipilih bila ada lebih dari satu, lalu hitung skor kemiripan.
 - [ ] M2.7 Uji penggabungan referensi, ambang yakin dan review, serta penanganan foto tanpa deteksi.
+- [ ] M2.8 Lakukan evaluasi awal pada sampel kecil yang diizinkan. Bandingkan model dan resolusi sebelum membangun pemindaian penuh. Tetapkan pilihan model otomatis dari hasil yang telah tervalidasi.
 
 **Kriteria selesai** Satu foto menghasilkan kotak wajah dan skor yang dapat diperiksa. Uji mencakup orientasi, beberapa wajah, dan kegagalan deteksi.
 
@@ -53,6 +55,7 @@ Legenda `[ ]` belum, `[~]` sedang, `[x]` selesai, `[!]` membutuhkan pemilik. Tan
 - [ ] M4.3 Salin berkas asli terpilih ke folder output baru. Pertahankan kualitas asli dan tangani nama yang sama.
 - [ ] M4.4 Catat ID sumber dan tujuan. Periksa hasil yang sudah disalin sebelum mengulang pekerjaan yang terputus.
 - [ ] M4.5 Tampilkan tautan folder output dan ringkasan berhasil, dilewati, serta gagal.
+- [ ] M4.6 Sediakan daftar terpisah untuk foto tanpa wajah terdeteksi dan foto gagal diproses, dengan pilihan pemeriksaan atau pemindaian ulang.
 
 **Kriteria selesai** Foto sumber tidak berubah dan pengulangan tidak membuat salinan ganda pada uji pemutusan.
 
@@ -65,6 +68,7 @@ Legenda `[ ]` belum, `[~]` sedang, `[x]` selesai, `[!]` membutuhkan pemilik. Tan
 - [ ] M5.5 Ukur hasil pada data evaluasi terpisah. Laporkan jumlah sampel, salah cocok, terlewat, dan keterbatasan statistik.
 - [ ] M5.6 Uji pembalikan horizontal atau model kedua bila perlu. Pertahankan hanya bila hasil evaluasi mendukung manfaatnya.
 - [!] M5.7 Pemilik meninjau contoh kesalahan dan menyetujui ambang akhir atau kebutuhan pengujian tambahan.
+- [ ] M5.8 Laporkan jumlah positif dan negatif, jumlah hasil tiap kategori, interval kepercayaan presisi, serta recall sebelum dan sesudah review.
 
 **Kriteria selesai** Laporan memuat presisi, recall, kesalahan, waktu, dan konfigurasi. Bila bukti belum cukup untuk sasaran presisi, nyatakan demikian dan arahkan hasil ke review.
 
@@ -77,6 +81,7 @@ Legenda `[ ]` belum, `[~]` sedang, `[x]` selesai, `[!]` membutuhkan pemilik. Tan
 - [ ] M6.5 Tulis README bahasa Indonesia untuk penggunaan, batas akurasi, privasi, dan ketentuan model.
 - [ ] M6.6 Periksa notebook tanpa keluaran foto, token, atau data biometrik sebelum publikasi. Pastikan bobot dan data sesi tidak ikut masuk.
 - [!] M6.7 Pemilik mencoba alur pada akun dan folder uji sendiri, lalu memutuskan publikasi repositori.
+- [ ] M6.8 Sediakan form dan kontrol yang jelas untuk memulai pemindaian, melanjutkan sesi, dan menyalin hasil. Teruskan konfigurasi form ke modul sebagai parameter.
 
 **Kriteria selesai** Notebook dapat dijalankan dari runtime baru, hasil dapat diperiksa dan diunduh, serta petunjuk dan batas penggunaan tersedia.
 

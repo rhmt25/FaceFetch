@@ -1,0 +1,85 @@
+# Pencarian Foto Acara di Google Colab — Daftar Pekerjaan
+
+Mengacu pada `plan.md` versi 1.0. Status awal 23 Desember 2026.
+
+Legenda `[ ]` belum, `[~]` sedang, `[x]` selesai, `[!]` membutuhkan pemilik. Tandai tugas saat mulai dan selesai. Tugas pemilik tetap terbuka sampai hasilnya diberikan.
+
+## M0 · Persiapan dan kelayakan
+
+- [ ] M0.1 Buat struktur notebook, modul Python, uji, README, dan aturan pengecualian data pribadi dari Git.
+- [ ] M0.2 Periksa ketentuan kode dan bobot SCRFD, CVLFace, serta model pembanding. Catat sumber, versi, dan izin penggunaan masing-masing.
+- [ ] M0.3 Uji pemasangan dependensi pada runtime Colab baru. Catat versi Python, PyTorch, CUDA, dan GPU yang benar-benar digunakan.
+- [ ] M0.4 Periksa masukan resmi KP-RPE, format landmark, normalisasi, dan pemuatan bobot WebFace12M. Uji inferensi pada contoh yang boleh dipakai.
+- [ ] M0.5 Uji AdaFace IR101 WebFace12M sebagai cadangan. Catat keputusan model dan hambatan integrasi.
+
+**Kriteria selesai** Model yang diizinkan dapat memproses satu contoh dengan praproses yang sesuai. Bila izin atau bobot belum tersedia, tandai hambatan sebelum melanjutkan pemakaian model tersebut.
+
+## M1 · Akses Google Drive
+
+- [ ] M1.1 Buat masukan ID atau tautan folder serta pilihan subfolder dan folder referensi.
+- [ ] M1.2 Hubungkan autentikasi Colab dengan akun pengguna dan tampilkan hasil pemeriksaan akses folder.
+- [ ] M1.3 Daftarkan seluruh halaman hasil API, termasuk folder bersama dan penanganan pintasan yang didukung. Hindari pengulangan ID.
+- [ ] M1.4 Baca isi foto bertahap ke memori atau ruang sementara. Batasi jumlah pembacaan serentak dan ulangi kegagalan sementara dengan jeda.
+- [ ] M1.5 Uji folder kosong, nama sama, akses ditolak, kuota, dan foto yang berubah. Catat berkas yang tidak dapat dibaca.
+
+**Kriteria selesai** Daftar berkas lengkap pada folder uji dan satu foto dapat dibaca tanpa mengubah sumber.
+
+## M2 · Deteksi dan pengenalan
+
+- [ ] M2.1 Tambahkan dekode JPEG, PNG, WebP dan uji dukungan HEIC. Tangani orientasi EXIF, gambar rusak, dan batas memori.
+- [ ] M2.2 Integrasikan SCRFD-10G dan uji beberapa resolusi deteksi pada foto kelompok.
+- [ ] M2.3 Uji deteksi per bagian untuk foto besar. Kembalikan koordinat ke gambar asli dan gabungkan deteksi ganda.
+- [ ] M2.4 Integrasikan penyelarasan dan KP-RPE sesuai implementasi resmi. Pastikan landmark dan urutan warna benar.
+- [ ] M2.5 Integrasikan IR101 sebagai pembanding dan pastikan hasil deterministik dalam mode evaluasi.
+- [ ] M2.6 Validasi 3–5 referensi, tampilkan wajah untuk dipilih bila ada lebih dari satu, lalu hitung skor kemiripan.
+- [ ] M2.7 Uji penggabungan referensi, ambang yakin dan review, serta penanganan foto tanpa deteksi.
+
+**Kriteria selesai** Satu foto menghasilkan kotak wajah dan skor yang dapat diperiksa. Uji mencakup orientasi, beberapa wajah, dan kegagalan deteksi.
+
+## M3 · Pemindaian dan pemulihan
+
+- [ ] M3.1 Bangun antrean foto dengan status, versi berkas, konfigurasi model, dan alasan kegagalan.
+- [ ] M3.2 Tampilkan progres, kecepatan aktual, estimasi waktu, serta jumlah kegagalan.
+- [ ] M3.3 Simpan hasil dalam bagian kecil ke folder sesi terpisah di Drive. Validasi kelengkapan setiap bagian saat dibaca.
+- [ ] M3.4 Lanjutkan sesi setelah runtime baru. Proses ulang berkas berubah dan pekerjaan yang belum selesai.
+- [ ] M3.5 Uji putus saat menulis progres dan saat membaca foto. Pastikan hasil lengkap tetap dapat digunakan.
+
+**Kriteria selesai** Pemindaian yang terputus dapat dilanjutkan tanpa memproses ulang semua foto yang tidak berubah.
+
+## M4 · Review dan hasil
+
+- [ ] M4.1 Buat pratinjau kategori yakin dan meragukan beserta skor dan kotak wajah.
+- [ ] M4.2 Sediakan pilihan manual untuk menambah atau mengeluarkan foto. Simpan keputusan pada sesi.
+- [ ] M4.3 Salin berkas asli terpilih ke folder output baru. Pertahankan kualitas asli dan tangani nama yang sama.
+- [ ] M4.4 Catat ID sumber dan tujuan. Periksa hasil yang sudah disalin sebelum mengulang pekerjaan yang terputus.
+- [ ] M4.5 Tampilkan tautan folder output dan ringkasan berhasil, dilewati, serta gagal.
+
+**Kriteria selesai** Foto sumber tidak berubah dan pengulangan tidak membuat salinan ganda pada uji pemutusan.
+
+## M5 · Kalibrasi dan evaluasi
+
+- [!] M5.1 Pemilik menyediakan foto acara yang boleh diproses, referensi terpisah, dan label manual target atau bukan target untuk 200–500 foto.
+- [ ] M5.2 Bagi data menjadi kalibrasi dan evaluasi. Hindari foto duplikat atau hampir identik pada kedua bagian.
+- [ ] M5.3 Bandingkan model, resolusi, dan deteksi per bagian pada data yang sama. Catat waktu, transfer data, dan kegagalan deteksi.
+- [ ] M5.4 Pilih ambang dari data kalibrasi dengan sasaran awal presisi 99% untuk kategori yakin. Ukur recall dan jumlah foto terlewat.
+- [ ] M5.5 Ukur hasil pada data evaluasi terpisah. Laporkan jumlah sampel, salah cocok, terlewat, dan keterbatasan statistik.
+- [ ] M5.6 Uji pembalikan horizontal atau model kedua bila perlu. Pertahankan hanya bila hasil evaluasi mendukung manfaatnya.
+- [!] M5.7 Pemilik meninjau contoh kesalahan dan menyetujui ambang akhir atau kebutuhan pengujian tambahan.
+
+**Kriteria selesai** Laporan memuat presisi, recall, kesalahan, waktu, dan konfigurasi. Bila bukti belum cukup untuk sasaran presisi, nyatakan demikian dan arahkan hasil ke review.
+
+## M6 · Penyelesaian notebook
+
+- [ ] M6.1 Susun sel berurutan untuk persiapan, akses, referensi, scan, pemulihan, review, dan ekspor.
+- [ ] M6.2 Uji runtime bersih, GPU tidak tersedia, serta batas memori. Tampilkan pilihan melanjutkan dengan CPU bila layak.
+- [ ] M6.3 Jalankan uji otomatis modul memakai data sintetis atau contoh yang diizinkan. Uji sumber tidak berubah dan hasil tidak ganda.
+- [ ] M6.4 Kunci versi dependensi yang telah diuji dan dokumentasikan cara mengganti versi model.
+- [ ] M6.5 Tulis README bahasa Indonesia untuk penggunaan, batas akurasi, privasi, dan ketentuan model.
+- [ ] M6.6 Periksa notebook tanpa keluaran foto, token, atau data biometrik sebelum publikasi. Pastikan bobot dan data sesi tidak ikut masuk.
+- [!] M6.7 Pemilik mencoba alur pada akun dan folder uji sendiri, lalu memutuskan publikasi repositori.
+
+**Kriteria selesai** Notebook dapat dijalankan dari runtime baru, hasil dapat diperiksa dan diunduh, serta petunjuk dan batas penggunaan tersedia.
+
+## Catatan pelaksanaan
+
+Belum ada implementasi atau pengujian runtime. Pilihan model, resolusi, dan ambang dalam rencana masih memerlukan validasi. Catat hasil nyata, kendala izin, serta perubahan keputusan di bagian ini selama pengerjaan.
